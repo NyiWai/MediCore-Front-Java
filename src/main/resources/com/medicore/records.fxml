@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.medicore.controller.RecordsController"
+      spacing="14" style="-fx-background-color:transparent;">
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField"
+                   promptText="Search patient, diagnosis, doctor…"
+                   styleClass="search-field" prefWidth="300" onAction="#handleSearch"/>
+        <Button text="Search" styleClass="btn-ghost" onAction="#handleSearch"/>
+        <Button text="Clear"  styleClass="btn-ghost" onAction="#handleClear"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ New Record" styleClass="btn-teal" onAction="#handleAdd"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colPatient"   text="Patient"        prefWidth="170"/>
+            <TableColumn fx:id="colDoctor"    text="Doctor"         prefWidth="160"/>
+            <TableColumn fx:id="colDate"      text="Visit Date"     prefWidth="100"/>
+            <TableColumn fx:id="colComplaint" text="Chief Complaint" prefWidth="180"/>
+            <TableColumn fx:id="colDiagnosis" text="Diagnosis"      prefWidth="180"/>
+            <TableColumn fx:id="colBp"        text="BP"             prefWidth="80"/>
+            <TableColumn fx:id="colFollowUp"  text="Follow-up"      prefWidth="110"/>
+            <TableColumn fx:id="colActions"   text="Actions"        prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="paginationLabel" text="—"
+               style="-fx-text-fill:#4a5f80;-fx-font-size:12px;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="prevBtn" text="← Prev" styleClass="btn-ghost,btn-sm" onAction="#prevPage"/>
+        <Label  fx:id="pageLabel" text="Page 1 / 1"
+                style="-fx-text-fill:#8899bb;-fx-font-size:12px;"/>
+        <Button fx:id="nextBtn" text="Next →" styleClass="btn-ghost,btn-sm" onAction="#nextPage"/>
+    </HBox>
+
+</VBox>

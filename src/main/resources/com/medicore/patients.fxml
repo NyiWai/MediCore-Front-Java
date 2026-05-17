@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.medicore.controller.PatientsController"
+      spacing="16" style="-fx-background-color:transparent;">
+
+    <!-- Top bar: search + add button -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField"
+                   promptText="Search name, patient no, phone…"
+                   styleClass="search-field"
+                   prefWidth="320"
+                   onAction="#handleSearch"/>
+        <Button text="Search" styleClass="btn-ghost" onAction="#handleSearch"/>
+        <Button text="Clear"  styleClass="btn-ghost" onAction="#handleClear"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="addBtn"
+                text="+ Register Patient"
+                styleClass="btn-teal"
+                onAction="#handleAdd"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="table" VBox.vgrow="ALWAYS"
+               placeholder="&lt;Label text='No patients found' style='-fx-text-fill:#4a5f80;'/&gt;">
+
+        <columns>
+            <TableColumn fx:id="colNo"      text="Patient No."  prefWidth="110"/>
+            <TableColumn fx:id="colName"    text="Full Name"    prefWidth="190"/>
+            <TableColumn fx:id="colDob"     text="Date of Birth" prefWidth="110"/>
+            <TableColumn fx:id="colGender"  text="Gender"       prefWidth="80"/>
+            <TableColumn fx:id="colBlood"   text="Blood"        prefWidth="70"/>
+            <TableColumn fx:id="colPhone"   text="Phone"        prefWidth="130"/>
+            <TableColumn fx:id="colAllergy" text="Allergies"    prefWidth="140"/>
+            <TableColumn fx:id="colStatus"  text="Status"       prefWidth="90"/>
+            <TableColumn fx:id="colActions" text="Actions"      prefWidth="140"/>
+        </columns>
+
+    </TableView>
+
+    <!-- Pagination row -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="paginationLabel"
+               text="Showing 0 patients"
+               style="-fx-text-fill:#4a5f80;-fx-font-size:12px;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="prevBtn" text="← Prev" styleClass="btn-ghost,btn-sm" onAction="#prevPage"/>
+        <Label fx:id="pageLabel" text="Page 1"
+               style="-fx-text-fill:#8899bb;-fx-font-size:12px;"/>
+        <Button fx:id="nextBtn" text="Next →" styleClass="btn-ghost,btn-sm" onAction="#nextPage"/>
+    </HBox>
+
+</VBox>

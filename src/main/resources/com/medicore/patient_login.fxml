@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.medicore.controller.PatientLoginController"
+           style="-fx-background-color:#0a1628;"
+           prefWidth="500" prefHeight="680">
+
+    <VBox maxWidth="400" alignment="TOP_CENTER" spacing="0"
+          style="-fx-background-color:#13203a;-fx-background-radius:20;
+                 -fx-border-color:#1e3050;-fx-border-radius:20;-fx-border-width:1.5;
+                 -fx-padding:36 36 28 36;">
+
+        <!-- Brand -->
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <StackPane minWidth="44" minHeight="44" maxWidth="44" maxHeight="44"
+                       style="-fx-background-color:#00c6b8;-fx-background-radius:12;">
+                <Label text="+" style="-fx-font-size:22px;-fx-text-fill:white;-fx-font-weight:bold;"/>
+            </StackPane>
+            <VBox spacing="2">
+                <Label text="MediCore" style="-fx-font-size:22px;-fx-font-weight:bold;-fx-text-fill:#e8f4ff;"/>
+                <Label text="PATIENT PORTAL" style="-fx-font-size:10px;-fx-text-fill:#4a5f80;"/>
+            </VBox>
+        </HBox>
+
+        <VBox.margin><Insets bottom="22"/></VBox.margin>
+
+        <!-- Tab toggle -->
+        <HBox style="-fx-background-color:#0d1a2e;-fx-background-radius:10;-fx-padding:4;">
+            <Button fx:id="tabLoginBtn" text="Sign In" maxWidth="Infinity"
+                    onAction="#showLogin" HBox.hgrow="ALWAYS"
+                    style="-fx-background-color:#00c6b8;-fx-text-fill:#0a1628;-fx-font-weight:bold;
+                           -fx-background-radius:8;-fx-padding:8 0;-fx-cursor:hand;"/>
+            <Button fx:id="tabRegBtn"   text="Register" maxWidth="Infinity"
+                    onAction="#showRegister" HBox.hgrow="ALWAYS"
+                    style="-fx-background-color:transparent;-fx-text-fill:#4a5f80;
+                           -fx-background-radius:8;-fx-padding:8 0;-fx-cursor:hand;"/>
+        </HBox>
+
+        <VBox.margin><Insets bottom="22"/></VBox.margin>
+
+        <!-- Error label -->
+        <Label fx:id="errorLabel" wrapText="true" maxWidth="Infinity"
+               visible="false" managed="false" styleClass="label-error">
+            <VBox.margin><Insets bottom="14"/></VBox.margin>
+        </Label>
+
+        <!-- LOGIN PANEL -->
+        <VBox fx:id="loginPanel" spacing="14">
+            <Label text="Welcome back" style="-fx-font-size:18px;-fx-font-weight:bold;-fx-text-fill:#e8f4ff;"/>
+            <Label text="Sign in with your registered email" style="-fx-font-size:12px;-fx-text-fill:#4a5f80;">
+                <VBox.margin><Insets bottom="6"/></VBox.margin>
+            </Label>
+            <VBox spacing="6">
+                <Label text="Email Address" styleClass="form-label"/>
+                <TextField fx:id="loginEmail" promptText="your@email.com" onAction="#handleLogin"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="Password" styleClass="form-label"/>
+                <PasswordField fx:id="loginPass" promptText="••••••••" onAction="#handleLogin"/>
+            </VBox>
+            <Button text="Sign In" styleClass="btn-primary" maxWidth="Infinity"
+                    onAction="#handleLogin" style="-fx-background-color:#00c6b8;
+                    -fx-text-fill:#0a1628;-fx-font-weight:bold;-fx-font-size:14px;
+                    -fx-background-radius:10;-fx-padding:12 0;-fx-cursor:hand;"/>
+            <ProgressIndicator fx:id="loginLoading" visible="false" managed="false"
+                               prefWidth="22" prefHeight="22"/>
+        </VBox>
+
+        <!-- REGISTER PANEL -->
+        <VBox fx:id="registerPanel" spacing="10" visible="false" managed="false">
+            <Label text="Create your account" style="-fx-font-size:18px;-fx-font-weight:bold;-fx-text-fill:#e8f4ff;"/>
+            <Label text="Register to book appointments online" style="-fx-font-size:12px;-fx-text-fill:#4a5f80;">
+                <VBox.margin><Insets bottom="4"/></VBox.margin>
+            </Label>
+            <HBox spacing="10">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Full Name *" styleClass="form-label"/>
+                    <TextField fx:id="regName" promptText="Your full name"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="10">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Email *" styleClass="form-label"/>
+                    <TextField fx:id="regEmail" promptText="your@email.com"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Phone *" styleClass="form-label"/>
+                    <TextField fx:id="regPhone" promptText="0812-xxxx-xxxx"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="10">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Date of Birth *" styleClass="form-label"/>
+                    <TextField fx:id="regDob" promptText="YYYY-MM-DD"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Gender *" styleClass="form-label"/>
+                    <ComboBox fx:id="regGender" maxWidth="Infinity" promptText="Select"/>
+                </VBox>
+            </HBox>
+            <VBox spacing="4">
+                <Label text="Blood Type *" styleClass="form-label"/>
+                <ComboBox fx:id="regBlood" maxWidth="Infinity" promptText="Select blood type"/>
+            </VBox>
+            <HBox spacing="10">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Password *" styleClass="form-label"/>
+                    <PasswordField fx:id="regPass" promptText="Min 6 characters"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Confirm Password *" styleClass="form-label"/>
+                    <PasswordField fx:id="regPass2" promptText="Repeat password"/>
+                </VBox>
+            </HBox>
+            <Button text="Create Account" maxWidth="Infinity" onAction="#handleRegister"
+                    style="-fx-background-color:#00c6b8;-fx-text-fill:#0a1628;-fx-font-weight:bold;
+                           -fx-font-size:13px;-fx-background-radius:10;-fx-padding:11 0;-fx-cursor:hand;"/>
+            <ProgressIndicator fx:id="regLoading" visible="false" managed="false"
+                               prefWidth="22" prefHeight="22"/>
+        </VBox>
+
+    </VBox>
+</StackPane>

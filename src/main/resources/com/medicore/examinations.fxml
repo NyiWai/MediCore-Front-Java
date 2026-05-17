@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.medicore.controller.ExaminationsController"
+      spacing="14" style="-fx-background-color:transparent;">
+
+    <!-- Stat mini-cards -->
+    <HBox spacing="12">
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="4">
+            <Label fx:id="statAll" text="—" style="-fx-font-size:26px;-fx-font-weight:bold;-fx-text-fill:#38bdf8;"/>
+            <Label text="TOTAL" style="-fx-font-size:10px;-fx-font-weight:bold;-fx-text-fill:#4a5f80;"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="4">
+            <Label fx:id="statToday" text="—" style="-fx-font-size:26px;-fx-font-weight:bold;-fx-text-fill:#e05c7a;"/>
+            <Label text="TODAY" style="-fx-font-size:10px;-fx-font-weight:bold;-fx-text-fill:#4a5f80;"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="4">
+            <Label fx:id="statScheduled" text="—" style="-fx-font-size:26px;-fx-font-weight:bold;-fx-text-fill:#f0a500;"/>
+            <Label text="SCHEDULED" style="-fx-font-size:10px;-fx-font-weight:bold;-fx-text-fill:#4a5f80;"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="4">
+            <Label fx:id="statCompleted" text="—" style="-fx-font-size:26px;-fx-font-weight:bold;-fx-text-fill:#00c6b8;"/>
+            <Label text="COMPLETED" style="-fx-font-size:10px;-fx-font-weight:bold;-fx-text-fill:#4a5f80;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Toolbar -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search patient, doctor, type…"
+                   styleClass="search-field" prefWidth="280" onAction="#handleSearch"/>
+        <ComboBox fx:id="statusFilter" prefWidth="130"/>
+        <Button text="Search" styleClass="btn-ghost" onAction="#handleSearch"/>
+        <Button text="Clear"  styleClass="btn-ghost" onAction="#handleClear"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Schedule Exam" styleClass="btn-teal" onAction="#handleAdd"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colPatient"   text="Patient"      prefWidth="180"/>
+            <TableColumn fx:id="colDoctor"    text="Doctor"       prefWidth="170"/>
+            <TableColumn fx:id="colType"      text="Type"         prefWidth="170"/>
+            <TableColumn fx:id="colScheduled" text="Scheduled At" prefWidth="160"/>
+            <TableColumn fx:id="colRoom"      text="Room"         prefWidth="90"/>
+            <TableColumn fx:id="colStatus"    text="Status"       prefWidth="110"/>
+            <TableColumn fx:id="colActions"   text="Actions"      prefWidth="160"/>
+        </columns>
+    </TableView>
+
+    <!-- Pagination -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="paginationLabel" text="—" style="-fx-text-fill:#4a5f80;-fx-font-size:12px;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="prevBtn" text="← Prev" styleClass="btn-ghost,btn-sm" onAction="#prevPage"/>
+        <Label  fx:id="pageLabel" text="Page 1 / 1" style="-fx-text-fill:#8899bb;-fx-font-size:12px;"/>
+        <Button fx:id="nextBtn" text="Next →" styleClass="btn-ghost,btn-sm" onAction="#nextPage"/>
+    </HBox>
+
+</VBox>

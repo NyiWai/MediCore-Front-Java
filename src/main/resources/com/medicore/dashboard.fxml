@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.medicore.controller.DashboardController"
+            prefWidth="1200" prefHeight="720">
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- LEFT SIDEBAR                              -->
+    <!-- ══════════════════════════════════════════ -->
+    <left>
+        <VBox styleClass="sidebar" spacing="0" prefWidth="220">
+
+            <!-- Brand -->
+            <VBox style="-fx-padding:28 16 20 16;" spacing="3">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <StackPane minWidth="36" minHeight="36" maxWidth="36" maxHeight="36"
+                               style="-fx-background-color:#e05c7a;-fx-background-radius:10;">
+                        <Label text="+" style="-fx-font-size:18px;-fx-text-fill:white;-fx-font-weight:bold;"/>
+                    </StackPane>
+                    <VBox spacing="1">
+                        <Label text="MediCore" styleClass="sidebar-brand"/>
+                        <Label text="HMS" styleClass="sidebar-brand-sub"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- User chip -->
+            <HBox style="-fx-padding:0 12 16 12;" spacing="10" alignment="CENTER_LEFT">
+                <StackPane minWidth="32" minHeight="32" maxWidth="32" maxHeight="32"
+                           style="-fx-background-color:#1e3050;-fx-background-radius:50%;">
+                    <Label fx:id="userInitials"
+                           style="-fx-font-size:12px;-fx-font-weight:bold;-fx-text-fill:#00c6b8;"/>
+                </StackPane>
+                <VBox spacing="1">
+                    <Label fx:id="userNameLabel"
+                           style="-fx-font-size:12px;-fx-font-weight:bold;-fx-text-fill:#e8f4ff;"/>
+                    <Label fx:id="userRoleLabel"
+                           style="-fx-font-size:10px;-fx-text-fill:#4a5f80;"/>
+                </VBox>
+            </HBox>
+
+            <Separator/>
+
+            <!-- Navigation -->
+            <Label text="OVERVIEW" styleClass="sidebar-section-label"/>
+
+            <Button fx:id="navDashboard" text="  Dashboard"
+                    styleClass="nav-btn" onAction="#showDashboardView"/>
+
+            <Label text="MANAGEMENT" styleClass="sidebar-section-label"/>
+
+            <Button fx:id="navPatients" text="  Patients"
+                    styleClass="nav-btn" onAction="#showPatients"/>
+            <Button fx:id="navDoctors" text="  Doctors"
+                    styleClass="nav-btn" onAction="#showDoctors"/>
+            <Button fx:id="navExaminations" text="  Examinations"
+                    styleClass="nav-btn" onAction="#showExaminations"/>
+            <Button fx:id="navRecords" text="  Medical Records"
+                    styleClass="nav-btn" onAction="#showRecords"/>
+
+            <Label text="SYSTEM" styleClass="sidebar-section-label"/>
+
+            <Button fx:id="navDepartments" text="  Departments"
+                    styleClass="nav-btn" onAction="#showDepartments"/>
+
+            <!-- Spacer -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Logout -->
+            <Separator/>
+            <Button text="  Sign Out"
+                    styleClass="nav-btn"
+                    style="-fx-text-fill:#e05c7a;"
+                    onAction="#handleLogout">
+                <VBox.margin><Insets top="8" bottom="12"/></VBox.margin>
+            </Button>
+
+        </VBox>
+    </left>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- TOP BAR                                   -->
+    <!-- ══════════════════════════════════════════ -->
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="0">
+            <Label fx:id="pageTitle" text="Dashboard" styleClass="topbar-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="topbarUserLabel" styleClass="user-chip"/>
+        </HBox>
+    </top>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- MAIN CONTENT — swapped dynamically        -->
+    <!-- ══════════════════════════════════════════ -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <!-- Home view loads here by default -->
+        </StackPane>
+    </center>
+
+</BorderPane>
